@@ -1,0 +1,91 @@
+{
+  "actions": [
+    {
+      "action": "Подтверждение оплаты",
+      "request": {
+        "method": "POST",
+        "url": "/bookings/pending?handler=Confirm",
+        "headers": {
+          "X-Requested-With": "XMLHttpRequest",
+          "X-CSRF-TOKEN": "present (masked, 198 chars)",
+          "Content-Type": "multipart/form-data; boundary=----WebKitFormBoundaryGYuNYbKPTZm8AvWB"
+        },
+        "body": "------WebKitFormBoundaryGYuNYbKPTZm8AvWB\r\nContent-Disposition: form-data; name=\"id\"\r\n\r\n04735940-52d9-457d-aef0-40a0e6b4584b\r\n------WebKitFormBoundaryGYuNYbKPTZm8AvWB--\r\n"
+      },
+      "status": 200,
+      "response": {
+        "ok": true,
+        "message": "Оплата подтверждена, места списаны."
+      },
+      "urlBefore": "http://localhost:5080/bookings/pending?q=%D0%9D%D0%BE%D1%87%D0%BD%D1%8B%D0%B5%20%D0%BF%D1%82%D0%B8%D1%86%D1%8B",
+      "urlAfter": "http://localhost:5080/bookings/pending?q=%D0%9D%D0%BE%D1%87%D0%BD%D1%8B%D0%B5%20%D0%BF%D1%82%D0%B8%D1%86%D1%8B",
+      "markerKept": true,
+      "cardGone": true
+    },
+    {
+      "action": "Изменение количества билетов (2 → 4)",
+      "request": {
+        "method": "POST",
+        "url": "/bookings/pending?handler=Quantity",
+        "headers": {
+          "X-Requested-With": "XMLHttpRequest",
+          "X-CSRF-TOKEN": "present (masked, 198 chars)",
+          "Content-Type": "multipart/form-data; boundary=----WebKitFormBoundarye7QxyL6MvFxlDTaP"
+        },
+        "body": "------WebKitFormBoundarye7QxyL6MvFxlDTaP\r\nContent-Disposition: form-data; name=\"id\"\r\n\r\n753cbf15-abdb-4ceb-8d4a-65e135a3ee26\r\n------WebKitFormBoundarye7QxyL6MvFxlDTaP\r\nContent-Disposition: form-data; name=\"quantity\"\r\n\r\n4\r\n------WebKitFormBoundarye7QxyL6MvFxlDTaP--\r\n"
+      },
+      "status": 200,
+      "response": {
+        "ok": true,
+        "message": "Количество изменено: 4 бил., к оплате 2 800 ₽."
+      },
+      "markerKept": true,
+      "remainingBefore": "Свободно мест на игре: 32 · ID 753cbf15",
+      "remainingAfter": "Свободно мест на игре: 32 · ID 753cbf15",
+      "quantityShown": "4",
+      "totalShown": "Игорь Ветров · 4 бил. · 2 800,00 ₽"
+    },
+    {
+      "action": "Ошибка бизнес-логики: 999 билетов при 24 свободных",
+      "status": 409,
+      "response": {
+        "title": "Операция не выполнена",
+        "status": 409,
+        "detail": "Свободных билетов меньше, чем запрошено: осталось 24."
+      },
+      "cardStillThere": true
+    },
+    {
+      "action": "Завершение мероприятия",
+      "status": 200,
+      "response": {
+        "ok": true,
+        "message": "Игра завершена. Неоплаченные заявки удалены без возможности восстановления."
+      },
+      "markerKept": true,
+      "badge": true
+    }
+  ],
+  "noReload": {},
+  "csrf": {
+    "note": "Every AJAX action sent X-CSRF-TOKEN taken from <meta name=\"csrf-token\">; the form token was removed from the body.",
+    "perAction": [
+      {
+        "action": "Подтверждение оплаты",
+        "header": "present (masked, 198 chars)"
+      },
+      {
+        "action": "Изменение количества билетов (2 → 4)",
+        "header": "present (masked, 198 chars)"
+      },
+      {
+        "action": "Ошибка бизнес-логики: 999 билетов при 24 свободных",
+        "header": null
+      },
+      {
+        "action": "Завершение мероприятия",
+        "header": null
+      }
+    ]
+  }
+}

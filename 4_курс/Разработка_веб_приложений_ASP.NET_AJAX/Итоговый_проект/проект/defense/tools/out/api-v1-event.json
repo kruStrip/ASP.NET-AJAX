@@ -1,0 +1,13 @@
+{
+  "id": "35dc0833-ac6e-4ccb-9e4d-db992a9bb2b8",
+  "gameId": "9624b341-9bc9-4234-9d70-daaa35b395a3",
+  "gameTitle": "Хиты 2000-х",
+  "startsAt": "2026-12-04T09:00:00+00:00",
+  "venue": "Демо-бар «Пластинка», ул. Примерная, 1",
+  "timeZoneId": "Asia/Vladivostok",
+  "capacity": 40,
+  "reserved": 8,
+  "ticketPrice": 700,
+  "salesOpen": true,
+  "completed": false
+}

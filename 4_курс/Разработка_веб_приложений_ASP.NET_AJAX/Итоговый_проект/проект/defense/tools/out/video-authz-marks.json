@@ -1,0 +1,17 @@
+{
+  "clip": "authz",
+  "parts": [
+    {
+      "file": "authz-a",
+      "contentSeconds": 5.63
+    },
+    {
+      "file": "authz-b",
+      "contentSeconds": 6.47
+    },
+    {
+      "file": "authz-c",
+      "contentSeconds": 6.68
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "clip": "overview",
+  "parts": [
+    {
+      "file": "overview-a",
+      "contentSeconds": 6.56
+    },
+    {
+      "file": "overview-b",
+      "contentSeconds": 3.13
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "onlineCounters": {
+    "window1_manager1": "Онлайн: 3",
+    "window2_admin": "Онлайн: 3",
+    "window3_manager2": "Онлайн: 3"
+  },
+  "window2VisibleTeams": [
+    "Кассета",
+    "Лампочки",
+    "Танцпол",
+    "Тихий час",
+    "Винил и ко",
+    "Громкие соседи"
+  ],
+  "window3VisibleTeams": [
+    "Тихий час"
+  ],
+  "edit": {
+    "window1Action": "Изменить количество «Кассета»: 5 -> 7",
+    "window1Response": {
+      "status": 200,
+      "body": "{\"ok\":true,\"message\":\"\\u041A\\u043E\\u043B\\u0438\\u0447\\u0435\\u0441\\u0442\\u0432\\u043E \\u0438\\u0437\\u043C\\u0435\\u043D\\u0435\\u043D\\u043E: 7 \\u0431\\u0438\\u043B., \\u043A \\u043E\\u043F\\u043B\\u0430\\u0442\\u0435 4\\u00A0900 \\u20BD.\"}"
+    }
+  },
+  "liveUpdate": {
+    "before": {
+      "quantity": "5",
+      "line": "Ольга Райт · 5 бил. · 3 500,00 ₽",
+      "remaining": "Свободно мест на игре: 24 · ID df040d88",
+      "confirmCard": 1
+    },
+    "after": {
+      "quantity": "7",
+      "line": "Ольга Райт · 7 бил. · 4 900,00 ₽",
+      "remaining": "Свободно мест на игре: 24 · ID df040d88",
+      "url": "/bookings/pending",
+      "navigations": 0
+    },
+    "window2Refreshes": 1
+  },
+  "confirm": {
+    "window1Action": "Подтвердить оплату «Громкие соседи» (6 билетов)",
+    "window2CardBefore": 1,
+    "window2CardAfter": 0,
+    "window2RemainingBefore": "Свободно мест на игре: 24 · ID df040d88",
+    "window2RemainingAfter": "Свободно мест на игре: 18 · ID df040d88",
+    "window2Refreshes": 2
+  },
+  "isolation": {
+    "manager2AssignedGame": "11.12.2026 «Саундтреки»",
+    "manager2VisibleTeams": [
+      "Тихий час"
+    ],
+    "manager2Refreshes": 0,
+    "window1And2Refreshes": {
+      "window1": 2,
+      "window2": 2
+    }
+  },
+  "reconnect": {
+    "offlineSeconds": 3,
+    "automaticReconnectDelaysMs": [
+      0,
+      2000,
+      5000,
+      10000,
+      30000
+    ],
+    "reconnected": true,
+    "window2QuantityAfterReconnect": "6",
+    "window2RefreshesAfterReconnect": 1
+  }
+}

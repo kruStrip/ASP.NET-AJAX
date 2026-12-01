@@ -1,0 +1,13 @@
+{
+  "base": "http://localhost:5080",
+  "at": "2026-12-01T13:16:56.035Z",
+  "home": {
+    "title": "Запись на игру — МузЛото",
+    "form": 2,
+    "url": "/"
+  },
+  "dashboard": {
+    "url": "/dashboard",
+    "hasPending": true
+  }
+}

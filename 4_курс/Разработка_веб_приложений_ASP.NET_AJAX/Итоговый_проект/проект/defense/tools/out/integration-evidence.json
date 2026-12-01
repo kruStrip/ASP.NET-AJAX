@@ -1,0 +1,27 @@
+{
+  "base": "http://localhost:5080",
+  "at": "2026-12-01T13:37:00.000Z",
+  "note": "Защита от повторной доставки заявки FormDesigner. Обе точки входа проверены на изолированном стенде; тестовые строки после проверки удалены.",
+  "submissionsEndpoint": {
+    "request": "POST /api/integrations/formdesigner/submissions (X-Integration-Key, JSON)",
+    "firstDelivery": { "status": 201, "duplicate": false, "bookingId": "efef22b8-8588-4645-833e-6ce0e25a2cf7" },
+    "repeatDelivery": { "status": 200, "duplicate": true, "bookingId": "efef22b8-8588-4645-833e-6ce0e25a2cf7" },
+    "bookingsInDb": 1,
+    "externalSubmissionsInDb": 1
+  },
+  "webhookEndpoint": {
+    "request": "POST /api/integrations/formdesigner/webhook?key=…&submission_id=… (плоские параметры формы)",
+    "firstDelivery": { "status": 201, "duplicate": false, "bookingId": "2084daf1-5a86-4017-ac27-626b4d1b0eb5" },
+    "repeatDeliveries": [
+      { "status": 200, "duplicate": true, "message": "Повторная доставка: заявка уже принята." },
+      { "status": 200, "duplicate": true, "message": "Повторная доставка: заявка уже принята." }
+    ],
+    "externalIdPrefix": "fd-",
+    "rowsInDb": 1
+  },
+  "secretCheck": {
+    "wrongKey": 401,
+    "noKey": 401
+  },
+  "cleanup": "DELETE 2 (Bookings), DELETE 2 (ExternalSubmissions); 0 строк «Демо Клиент» осталось"
+}

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="900" viewBox="0 0 1800 900" font-family="Liberation Sans, DejaVu Sans, Helvetica, Arial, sans-serif">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d0d16"/><stop offset="1" stop-color="#150609"/></linearGradient><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c07a86"/></marker><marker id="arrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d9a441"/></marker></defs>
+<rect width="1800" height="900" fill="url(#bg)"/>
+<title>Архитектура приложения МузЛото</title>
+<text x="40" y="40" fill="#f3e7e2" font-size="26" font-weight="bold">Архитектура МузЛото — ASP.NET Core 8: Razor Pages + AJAX + SignalR + REST/JWT</text>
+<text x="40" y="66" fill="#d9a441" font-size="15">Слои: браузер → приложение → сервисы и outbox → PostgreSQL и внешние API</text>
+<rect x="30" y="90" width="470" height="385" rx="14" fill="#1d070c" fill-opacity="0.55" stroke="#4a0f18" stroke-dasharray="6 5"/>
+<text x="48" y="114" fill="#d9a441" font-size="13" font-weight="bold" letter-spacing="1.2">КЛИЕНТ — БРАУЗЕР</text>
+<rect x="50" y="120" width="430" height="80" rx="10" fill="#24090f" stroke="#6b1522"/>
+<text x="64" y="142" fill="#f3e7e2" font-size="14.5" font-weight="bold">Razor Pages (HTML)</text>
+<text x="64" y="164" fill="#b9908a" font-size="13.5" font-weight="normal">Серверный рендеринг страниц и форм,</text>
+<text x="64" y="183" fill="#b9908a" font-size="13.5" font-weight="normal">валидация на сервере и в браузере</text>
+<rect x="50" y="212" width="430" height="80" rx="10" fill="#24090f" stroke="#6b1522"/>
+<text x="64" y="234" fill="#f3e7e2" font-size="14.5" font-weight="bold">wwwroot/js/site.js</text>
+<text x="64" y="256" fill="#b9908a" font-size="13.5" font-weight="normal">fetch() к page handlers, X-CSRF-TOKEN из</text>
+<text x="64" y="275" fill="#b9908a" font-size="13.5" font-weight="normal">&lt;meta&gt;, точечное обновление DOM</text>
+<rect x="50" y="304" width="430" height="80" rx="10" fill="#24090f" stroke="#6b1522"/>
+<text x="64" y="326" fill="#f3e7e2" font-size="14.5" font-weight="bold">SignalR JS-клиент</text>
+<text x="64" y="348" fill="#b9908a" font-size="13.5" font-weight="normal">@microsoft/signalr (wwwroot/lib/signalr),</text>
+<text x="64" y="367" fill="#b9908a" font-size="13.5" font-weight="normal">WebSocket → /hubs/bookings</text>
+<rect x="50" y="396" width="430" height="61" rx="10" fill="#24090f" stroke="#6b1522"/>
+<text x="64" y="418" fill="#f3e7e2" font-size="14.5" font-weight="bold">Swagger UI</text>
+<text x="64" y="440" fill="#b9908a" font-size="13.5" font-weight="normal">/swagger/index.html, Authorize → Bearer JWT</text>
+<rect x="540" y="90" width="700" height="540" rx="14" fill="#1d070c" fill-opacity="0.55" stroke="#4a0f18" stroke-dasharray="6 5"/>
+<text x="558" y="114" fill="#d9a441" font-size="13" font-weight="bold" letter-spacing="1.2">ПРИЛОЖЕНИЕ — MuzLoto.Web (ASP.NET Core 8)</text>
+<rect x="560" y="120" width="660" height="99" rx="10" fill="#24090f" stroke="#6b1522"/>
+<text x="574" y="142" fill="#f3e7e2" font-size="14.5" font-weight="bold">Razor Pages + Page Handlers (OnGet / OnPost)</text>
+<text x="574" y="164" fill="#b9908a" font-size="13.5" font-weight="normal">Подтверждение, количество, отмена, возврат, чек, отчёты, сотрудники, реквизиты</text>
+<text x="574" y="183" fill="#b9908a" font-size="13.5" font-weight="normal">AutoValidateAntiforgeryToken + AntiforgeryFailureFilter → 400 без токена</text>
+<text x="574" y="202" fill="#b9908a" font-size="13.5" font-weight="normal">AJAX-ответы: {"ok":true,…} | 409 ProblemDetails | 403 | 400 с пустым телом</text>
+<rect x="560" y="231" width="660" height="80" rx="10" fill="#24090f" stroke="#6b1522"/>
+<text x="574" y="253" fill="#f3e7e2" font-size="14.5" font-weight="bold">REST API v1 / v2 — /api/events, /api/bookings, /api/reports, /api/auth</text>
+<text x="574" y="275" fill="#b9908a" font-size="13.5" font-weight="normal">JWT Bearer (JwtTokenService, 30 мин) · [Authorize(Roles = "Admin,Manager")]</text>
+<text x="574" y="294" fill="#b9908a" font-size="13.5" font-weight="normal">ProblemDetails для 400/401/403/404/409 · Swagger с Bearer-схемой</text>
+<rect x="560" y="323" width="660" height="80" rx="10" fill="#24090f" stroke="#6b1522"/>
+<text x="574" y="345" fill="#f3e7e2" font-size="14.5" font-weight="bold">SignalR Hub — /hubs/bookings (BookingHub)</text>
+<text x="574" y="367" fill="#b9908a" font-size="13.5" font-weight="normal">JoinSession перепроверяет роль и закрепление за игрой при каждом подключении</text>
+<text x="574" y="386" fill="#b9908a" font-size="13.5" font-weight="normal">HubConnectionTracker → «Онлайн: N» · HubAccessRevoker снимает доступ</text>
+<rect x="560" y="415" width="660" height="99" rx="10" fill="#24090f" stroke="#6b1522"/>
+<text x="574" y="437" fill="#f3e7e2" font-size="14.5" font-weight="bold">Безопасность</text>
+<text x="574" y="459" fill="#b9908a" font-size="13.5" font-weight="normal">Identity cookie (HttpOnly, SameSite=Lax) + роли Admin / Manager / User</text>
+<text x="574" y="478" fill="#b9908a" font-size="13.5" font-weight="normal">Ресурсные политики BookingPolicies: CanView / CanEdit / CanManage по заявке</text>
+<text x="574" y="497" fill="#b9908a" font-size="13.5" font-weight="normal">CSP, X-Frame-Options: DENY, nosniff, Referrer-Policy, no-store в кабинете</text>
+<rect x="560" y="526" width="660" height="80" rx="10" fill="#24090f" stroke="#6b1522"/>
+<text x="574" y="548" fill="#f3e7e2" font-size="14.5" font-weight="bold">Сервисы домена (DI)</text>
+<text x="574" y="570" fill="#b9908a" font-size="13.5" font-weight="normal">BookingWorkflow · CapacityCalculator · StaffAccess · SessionCrud · SalesReport</text>
+<text x="574" y="589" fill="#b9908a" font-size="13.5" font-weight="normal">ReceiptNotice · CoverImages · ReceiptLinks (подписанные ссылки на чеки)</text>
+<rect x="1280" y="90" width="490" height="525" rx="14" fill="#1d070c" fill-opacity="0.55" stroke="#4a0f18" stroke-dasharray="6 5"/>
+<text x="1298" y="114" fill="#d9a441" font-size="13" font-weight="bold" letter-spacing="1.2">ВНЕШНИЕ СИСТЕМЫ И ХРАНИЛИЩА</text>
+<rect x="1300" y="120" width="450" height="80" rx="10" fill="#24090f" stroke="#6b1522"/>
+<text x="1314" y="142" fill="#f3e7e2" font-size="14.5" font-weight="bold">PostgreSQL 16</text>
+<text x="1314" y="164" fill="#b9908a" font-size="13.5" font-weight="normal">Npgsql + EF Core 8, 20+ таблиц, миграции,</text>
+<text x="1314" y="183" fill="#b9908a" font-size="13.5" font-weight="normal">транзакции подтверждения и возвратов</text>
+<rect x="1300" y="212" width="450" height="80" rx="10" fill="#24090f" stroke="#6b1522"/>
+<text x="1314" y="234" fill="#f3e7e2" font-size="14.5" font-weight="bold">Файловое хранилище</text>
+<text x="1314" y="256" fill="#b9908a" font-size="13.5" font-weight="normal">Обложки игр, чеки клиентов, QR оплаты;</text>
+<text x="1314" y="275" fill="#b9908a" font-size="13.5" font-weight="normal">в БД — только ключи и версии</text>
+<rect x="1300" y="304" width="450" height="80" rx="10" fill="#24090f" stroke="#6b1522"/>
+<text x="1314" y="326" fill="#f3e7e2" font-size="14.5" font-weight="bold">Wazzup API (облако)</text>
+<text x="1314" y="348" fill="#b9908a" font-size="13.5" font-weight="normal">WhatsApp/Telegram клиенту: подтверждение</text>
+<text x="1314" y="367" fill="#b9908a" font-size="13.5" font-weight="normal">брони и копия чека</text>
+<rect x="1300" y="396" width="450" height="99" rx="10" fill="#24090f" stroke="#6b1522"/>
+<text x="1314" y="418" fill="#f3e7e2" font-size="14.5" font-weight="bold">Telegram Bot API</text>
+<text x="1314" y="440" fill="#b9908a" font-size="13.5" font-weight="normal">Группа менеджеров: «Подтвердить игру»,</text>
+<text x="1314" y="459" fill="#b9908a" font-size="13.5" font-weight="normal">«Изменения в бронях», «Связь с клиентом»;</text>
+<text x="1314" y="478" fill="#b9908a" font-size="13.5" font-weight="normal">через Cloudflare Worker relay</text>
+<rect x="1300" y="507" width="450" height="80" rx="10" fill="#24090f" stroke="#6b1522"/>
+<text x="1314" y="529" fill="#f3e7e2" font-size="14.5" font-weight="bold">Outbox → MessageDispatcher</text>
+<text x="1314" y="551" fill="#b9908a" font-size="13.5" font-weight="normal">OutgoingMessages пишется в транзакции</text>
+<text x="1314" y="570" fill="#b9908a" font-size="13.5" font-weight="normal">брони; фоновая отправка с повторами</text>
+<rect x="540" y="660" width="700" height="180" rx="14" fill="#1d070c" fill-opacity="0.55" stroke="#4a0f18" stroke-dasharray="6 5"/>
+<text x="558" y="684" fill="#d9a441" font-size="13" font-weight="bold" letter-spacing="1.2">ОДИН ЗАПРОС — ОДНА ТРАНЗАКЦИЯ</text>
+<rect x="560" y="690" width="660" height="80" rx="10" fill="#24090f" stroke="#6b1522"/>
+<text x="574" y="712" fill="#f3e7e2" font-size="14.5" font-weight="bold">Подтверждение оплаты</text>
+<text x="574" y="734" fill="#b9908a" font-size="13.5" font-weight="normal">Booking.Status → Payments → списание мест считаются атомарно (CapacityCalculator)</text>
+<text x="574" y="753" fill="#b9908a" font-size="13.5" font-weight="normal">В той же транзакции — OutgoingMessages; после коммита — BookingHub обновляет окна</text>
+<polyline points="480,160 560,160" fill="none" stroke="#c07a86" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="480" y="140" width="37.6" height="17" rx="3" fill="#150609" fill-opacity="0.92"/>
+<text x="486" y="152" fill="#d9a441" font-size="11.5" font-family="Liberation Mono, DejaVu Sans Mono, monospace">HTML</text>
+<polyline points="480,252 522,252 522,271 560,271" fill="none" stroke="#c07a86" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="480" y="232" width="37.6" height="17" rx="3" fill="#150609" fill-opacity="0.92"/>
+<text x="486" y="244" fill="#d9a441" font-size="11.5" font-family="Liberation Mono, DejaVu Sans Mono, monospace">JSON</text>
+<polyline points="480,344 522,344 522,363 560,363" fill="none" stroke="#c07a86" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="480" y="324" width="24.8" height="17" rx="3" fill="#150609" fill-opacity="0.92"/>
+<text x="486" y="336" fill="#d9a441" font-size="11.5" font-family="Liberation Mono, DejaVu Sans Mono, monospace">WS</text>
+<polyline points="480,425 540,425 540,292 560,292" fill="none" stroke="#c07a86" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="480" y="405" width="31.200000000000003" height="17" rx="3" fill="#150609" fill-opacity="0.92"/>
+<text x="486" y="417" fill="#d9a441" font-size="11.5" font-family="Liberation Mono, DejaVu Sans Mono, monospace">JWT</text>
+<polyline points="1220,470 1262,470 1262,160 1300,160" fill="none" stroke="#c07a86" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="1220,500 1248,500 1248,340 1300,340" fill="none" stroke="#c07a86" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="1220,540 1274,540 1274,440 1300,440" fill="none" stroke="#c07a86" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="40" y="856" fill="#b9908a" font-size="12.5" font-weight="normal" text-anchor="start">HTML/JSON/WS/JWT — протоколы браузера. Стрелки вправо: Npgsql + EF Core к PostgreSQL 16, HTTPS к Wazzup API и Telegram Bot API (через Cloudflare Worker relay).</text>
+<text x="40" y="878" fill="#b9908a" font-size="12.5" font-weight="normal" text-anchor="start">Контроллеры API не используют cookie: [IgnoreAntiforgeryToken] допустим только вместе с Bearer-токеном, который браузер сам не отправляет.</text>
+</svg>

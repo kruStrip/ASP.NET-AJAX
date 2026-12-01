@@ -1,0 +1,331 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1080" viewBox="0 0 1900 1080" font-family="Liberation Sans, DejaVu Sans, Helvetica, Arial, sans-serif">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d0d16"/><stop offset="1" stop-color="#150609"/></linearGradient><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c07a86"/></marker><marker id="arrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d9a441"/></marker></defs>
+<rect width="1900" height="1080" fill="url(#bg)"/>
+<title>Схема базы данных МузЛото</title>
+<text x="40" y="40" fill="#f3e7e2" font-size="26" font-weight="bold">Схема данных МузЛото — PostgreSQL 16, реальные таблицы EF Core</text>
+<text x="40" y="66" fill="#d9a441" font-size="15">18 доменных таблиц + 6 таблиц ASP.NET Identity; ключи и связи сняты с работающей БД (\d)</text>
+<rect x="40" y="96" width="290" height="230" rx="9" fill="#24090f" stroke="#6b1522"/>
+<path d="M40 106 a9 9 0 0 1 9 -9 h272 a9 9 0 0 1 9 9 v24 h-290 z" fill="#5a0f1b"/>
+<text x="53" y="119" fill="#f3e7e2" font-size="15.5" font-weight="bold">AspNetUsers</text>
+<text x="53" y="145" fill="#d9a441" font-size="13.5" font-weight="bold" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Id</text>
+<text x="317" y="145" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">text</text>
+<text x="317" y="155" fill="#d9a441" font-size="8.5" text-anchor="end" letter-spacing="0.6">PK</text>
+<text x="53" y="166" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Email</text>
+<text x="317" y="166" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">varchar</text>
+<text x="53" y="187" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">UserName</text>
+<text x="317" y="187" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">varchar</text>
+<text x="53" y="208" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">PhoneNumber</text>
+<text x="317" y="208" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">varchar</text>
+<text x="53" y="229" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">PasswordHash</text>
+<text x="317" y="229" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">text</text>
+<text x="53" y="250" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">IsTemporaryCustomer</text>
+<text x="317" y="250" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">bool</text>
+<text x="53" y="271" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">LockoutEnd</text>
+<text x="317" y="271" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">timestamptz</text>
+<text x="53" y="292" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">SecurityStamp</text>
+<text x="317" y="292" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">text</text>
+<text x="53" y="316" fill="#d9a441" font-size="11.5">FK: ConfirmedByUserId, RequestedByUserId,</text>
+<text x="52" y="338" fill="#b9908a" font-size="12.5" font-weight="normal" text-anchor="start">ChangedByUserId, EventStaffAssignments.UserId</text>
+<rect x="40" y="350" width="290" height="104" rx="9" fill="#24090f" stroke="#6b1522"/>
+<path d="M40 360 a9 9 0 0 1 9 -9 h272 a9 9 0 0 1 9 9 v24 h-290 z" fill="#5a0f1b"/>
+<text x="53" y="373" fill="#f3e7e2" font-size="15.5" font-weight="bold">AspNetRoles</text>
+<text x="53" y="399" fill="#d9a441" font-size="13.5" font-weight="bold" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Id</text>
+<text x="317" y="399" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">text</text>
+<text x="317" y="409" fill="#d9a441" font-size="8.5" text-anchor="end" letter-spacing="0.6">PK</text>
+<text x="53" y="420" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Name</text>
+<text x="317" y="420" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">varchar</text>
+<text x="53" y="444" fill="#d9a441" font-size="11.5">Admin · Manager · User</text>
+<text x="40" y="470" fill="#b9908a" font-size="11.5" font-weight="normal" text-anchor="start">AspNetUserRoles — роли пользователя (M:N)</text>
+<text x="40" y="488" fill="#b9908a" font-size="11.5" font-weight="normal" text-anchor="start">AspNetUserClaims / Logins / Tokens,</text>
+<text x="40" y="506" fill="#b9908a" font-size="11.5" font-weight="normal" text-anchor="start">AspNetRoleClaims — стандарт Identity</text>
+<rect x="390" y="96" width="300" height="107" rx="9" fill="#24090f" stroke="#6b1522"/>
+<path d="M390 106 a9 9 0 0 1 9 -9 h282 a9 9 0 0 1 9 9 v24 h-300 z" fill="#5a0f1b"/>
+<text x="403" y="119" fill="#f3e7e2" font-size="15.5" font-weight="bold">Games</text>
+<text x="403" y="145" fill="#d9a441" font-size="13.5" font-weight="bold" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Id</text>
+<text x="677" y="145" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">uuid</text>
+<text x="677" y="155" fill="#d9a441" font-size="8.5" text-anchor="end" letter-spacing="0.6">PK</text>
+<text x="403" y="166" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Title</text>
+<text x="677" y="166" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">varchar</text>
+<text x="403" y="187" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Description1…5</text>
+<text x="677" y="187" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">text</text>
+<rect x="390" y="250" width="300" height="104" rx="9" fill="#24090f" stroke="#6b1522"/>
+<path d="M390 260 a9 9 0 0 1 9 -9 h282 a9 9 0 0 1 9 9 v24 h-300 z" fill="#5a0f1b"/>
+<text x="403" y="273" fill="#f3e7e2" font-size="15.5" font-weight="bold">EventStaffAssignments</text>
+<text x="403" y="299" fill="#8fb7d9" font-size="13.5" font-weight="bold" font-family="Liberation Mono, DejaVu Sans Mono, monospace">UserId</text>
+<text x="677" y="299" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">text</text>
+<text x="677" y="309" fill="#8fb7d9" font-size="8.5" text-anchor="end" letter-spacing="0.6">FK</text>
+<text x="403" y="320" fill="#8fb7d9" font-size="13.5" font-weight="bold" font-family="Liberation Mono, DejaVu Sans Mono, monospace">GameSessionId</text>
+<text x="677" y="320" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">uuid</text>
+<text x="677" y="330" fill="#8fb7d9" font-size="8.5" text-anchor="end" letter-spacing="0.6">FK</text>
+<text x="403" y="344" fill="#d9a441" font-size="11.5">менеджер закреплён за игрой (M:N)</text>
+<rect x="390" y="560" width="300" height="167" rx="9" fill="#24090f" stroke="#6b1522"/>
+<path d="M390 570 a9 9 0 0 1 9 -9 h282 a9 9 0 0 1 9 9 v24 h-300 z" fill="#5a0f1b"/>
+<text x="403" y="583" fill="#f3e7e2" font-size="15.5" font-weight="bold">PaymentSettings</text>
+<text x="403" y="609" fill="#d9a441" font-size="13.5" font-weight="bold" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Id</text>
+<text x="677" y="609" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">int</text>
+<text x="677" y="619" fill="#d9a441" font-size="8.5" text-anchor="end" letter-spacing="0.6">PK</text>
+<text x="403" y="630" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Instructions</text>
+<text x="677" y="630" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">varchar</text>
+<text x="403" y="651" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">QrStorageKey</text>
+<text x="677" y="651" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">varchar</text>
+<text x="403" y="672" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">QrVersion</text>
+<text x="677" y="672" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">int</text>
+<text x="403" y="693" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">UpdatedAt</text>
+<text x="677" y="693" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">timestamptz</text>
+<text x="403" y="717" fill="#d9a441" font-size="11.5">одна строка (Id = 1)</text>
+<rect x="740" y="96" width="340" height="317" rx="9" fill="#24090f" stroke="#6b1522"/>
+<path d="M740 106 a9 9 0 0 1 9 -9 h322 a9 9 0 0 1 9 9 v24 h-340 z" fill="#5a0f1b"/>
+<text x="753" y="119" fill="#f3e7e2" font-size="15.5" font-weight="bold">GameSessions</text>
+<text x="753" y="145" fill="#d9a441" font-size="13.5" font-weight="bold" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Id</text>
+<text x="1067" y="145" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">uuid</text>
+<text x="1067" y="155" fill="#d9a441" font-size="8.5" text-anchor="end" letter-spacing="0.6">PK</text>
+<text x="753" y="166" fill="#8fb7d9" font-size="13.5" font-weight="bold" font-family="Liberation Mono, DejaVu Sans Mono, monospace">GameId</text>
+<text x="1067" y="166" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">uuid</text>
+<text x="1067" y="176" fill="#8fb7d9" font-size="8.5" text-anchor="end" letter-spacing="0.6">FK</text>
+<text x="753" y="187" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">StartsAt</text>
+<text x="1067" y="187" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">timestamptz</text>
+<text x="753" y="208" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">TimeZoneId</text>
+<text x="1067" y="208" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">varchar</text>
+<text x="753" y="229" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Venue</text>
+<text x="1067" y="229" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">varchar</text>
+<text x="753" y="250" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">MapUrl</text>
+<text x="1067" y="250" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">text</text>
+<text x="753" y="271" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">DurationMinutes</text>
+<text x="1067" y="271" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">int</text>
+<text x="753" y="292" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">AgeLimit</text>
+<text x="1067" y="292" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">int</text>
+<text x="753" y="313" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">TicketPrice</text>
+<text x="1067" y="313" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">numeric</text>
+<text x="753" y="334" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Capacity</text>
+<text x="1067" y="334" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">int</text>
+<text x="753" y="355" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">SalesOpen</text>
+<text x="1067" y="355" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">bool</text>
+<text x="753" y="376" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">CompletedAt</text>
+<text x="1067" y="376" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">timestamptz</text>
+<text x="753" y="397" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">ArchivedAt</text>
+<text x="1067" y="397" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">timestamptz</text>
+<rect x="740" y="470" width="340" height="275" rx="9" fill="#24090f" stroke="#6b1522"/>
+<path d="M740 480 a9 9 0 0 1 9 -9 h322 a9 9 0 0 1 9 9 v24 h-340 z" fill="#5a0f1b"/>
+<text x="753" y="493" fill="#f3e7e2" font-size="15.5" font-weight="bold">QuantityChanges</text>
+<text x="753" y="519" fill="#d9a441" font-size="13.5" font-weight="bold" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Id</text>
+<text x="1067" y="519" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">uuid</text>
+<text x="1067" y="529" fill="#d9a441" font-size="8.5" text-anchor="end" letter-spacing="0.6">PK</text>
+<text x="753" y="540" fill="#8fb7d9" font-size="13.5" font-weight="bold" font-family="Liberation Mono, DejaVu Sans Mono, monospace">BookingId</text>
+<text x="1067" y="540" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">uuid</text>
+<text x="1067" y="550" fill="#8fb7d9" font-size="8.5" text-anchor="end" letter-spacing="0.6">FK</text>
+<text x="753" y="561" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">OldQuantity</text>
+<text x="1067" y="561" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">int</text>
+<text x="753" y="582" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">NewQuantity</text>
+<text x="1067" y="582" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">int</text>
+<text x="753" y="603" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Amount</text>
+<text x="1067" y="603" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">numeric</text>
+<text x="753" y="624" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Status</text>
+<text x="1067" y="624" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">int</text>
+<text x="753" y="645" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">RequestedAt</text>
+<text x="1067" y="645" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">timestamptz</text>
+<text x="753" y="666" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">RequestedByUserId</text>
+<text x="1067" y="666" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">text</text>
+<text x="753" y="687" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">CompletedAt</text>
+<text x="1067" y="687" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">timestamptz</text>
+<text x="753" y="708" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">CompletedByUserId</text>
+<text x="1067" y="708" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">text</text>
+<text x="753" y="729" fill="#8fb7d9" font-size="13.5" font-weight="bold" font-family="Liberation Mono, DejaVu Sans Mono, monospace">RefundId</text>
+<text x="1067" y="729" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">uuid</text>
+<text x="1067" y="739" fill="#8fb7d9" font-size="8.5" text-anchor="end" letter-spacing="0.6">FK</text>
+<rect x="740" y="800" width="340" height="167" rx="9" fill="#24090f" stroke="#6b1522"/>
+<path d="M740 810 a9 9 0 0 1 9 -9 h322 a9 9 0 0 1 9 9 v24 h-340 z" fill="#5a0f1b"/>
+<text x="753" y="823" fill="#f3e7e2" font-size="15.5" font-weight="bold">GameImages</text>
+<text x="753" y="849" fill="#d9a441" font-size="13.5" font-weight="bold" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Id</text>
+<text x="1067" y="849" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">uuid</text>
+<text x="1067" y="859" fill="#d9a441" font-size="8.5" text-anchor="end" letter-spacing="0.6">PK</text>
+<text x="753" y="870" fill="#8fb7d9" font-size="13.5" font-weight="bold" font-family="Liberation Mono, DejaVu Sans Mono, monospace">GameSessionId</text>
+<text x="1067" y="870" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">uuid</text>
+<text x="1067" y="880" fill="#8fb7d9" font-size="8.5" text-anchor="end" letter-spacing="0.6">FK</text>
+<text x="753" y="891" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">StorageKey</text>
+<text x="1067" y="891" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">varchar</text>
+<text x="753" y="912" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">SortOrder</text>
+<text x="1067" y="912" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">int</text>
+<text x="753" y="933" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Version</text>
+<text x="1067" y="933" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">int</text>
+<text x="753" y="957" fill="#d9a441" font-size="11.5">обложки: файлы вне БД</text>
+<rect x="1130" y="96" width="360" height="401" rx="9" fill="#24090f" stroke="#6b1522"/>
+<path d="M1130 106 a9 9 0 0 1 9 -9 h342 a9 9 0 0 1 9 9 v24 h-360 z" fill="#5a0f1b"/>
+<text x="1143" y="119" fill="#f3e7e2" font-size="15.5" font-weight="bold">Bookings</text>
+<text x="1143" y="145" fill="#d9a441" font-size="13.5" font-weight="bold" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Id</text>
+<text x="1477" y="145" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">uuid</text>
+<text x="1477" y="155" fill="#d9a441" font-size="8.5" text-anchor="end" letter-spacing="0.6">PK</text>
+<text x="1143" y="166" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">LegacyId</text>
+<text x="1477" y="166" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">text</text>
+<text x="1143" y="187" fill="#8fb7d9" font-size="13.5" font-weight="bold" font-family="Liberation Mono, DejaVu Sans Mono, monospace">GameSessionId</text>
+<text x="1477" y="187" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">uuid</text>
+<text x="1477" y="197" fill="#8fb7d9" font-size="8.5" text-anchor="end" letter-spacing="0.6">FK</text>
+<text x="1143" y="208" fill="#8fb7d9" font-size="13.5" font-weight="bold" font-family="Liberation Mono, DejaVu Sans Mono, monospace">OwnerUserId</text>
+<text x="1477" y="208" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">text</text>
+<text x="1477" y="218" fill="#8fb7d9" font-size="8.5" text-anchor="end" letter-spacing="0.6">FK</text>
+<text x="1143" y="229" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">TeamName</text>
+<text x="1477" y="229" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">varchar</text>
+<text x="1143" y="250" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">CustomerName</text>
+<text x="1477" y="250" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">varchar</text>
+<text x="1143" y="271" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Phone</text>
+<text x="1477" y="271" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">varchar</text>
+<text x="1143" y="292" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Telegram</text>
+<text x="1477" y="292" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">varchar</text>
+<text x="1143" y="313" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Quantity</text>
+<text x="1477" y="313" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">int</text>
+<text x="1143" y="334" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">TicketPriceSnapshot</text>
+<text x="1477" y="334" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">numeric</text>
+<text x="1143" y="355" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Status</text>
+<text x="1477" y="355" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">int</text>
+<text x="1143" y="376" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">CreatedAt</text>
+<text x="1477" y="376" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">timestamptz</text>
+<text x="1143" y="397" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">ConfirmedAt</text>
+<text x="1477" y="397" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">timestamptz</text>
+<text x="1143" y="418" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">CancelledAt</text>
+<text x="1477" y="418" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">timestamptz</text>
+<text x="1143" y="439" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">ReceiptKey</text>
+<text x="1477" y="439" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">varchar</text>
+<text x="1143" y="460" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">ReceiptUploadedAt</text>
+<text x="1477" y="460" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">timestamptz</text>
+<text x="1143" y="481" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">PrivacyConsentAt</text>
+<text x="1477" y="481" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">timestamptz</text>
+<rect x="1130" y="560" width="360" height="191" rx="9" fill="#24090f" stroke="#6b1522"/>
+<path d="M1130 570 a9 9 0 0 1 9 -9 h342 a9 9 0 0 1 9 9 v24 h-360 z" fill="#5a0f1b"/>
+<text x="1143" y="583" fill="#f3e7e2" font-size="15.5" font-weight="bold">BookingStatusHistory</text>
+<text x="1143" y="609" fill="#d9a441" font-size="13.5" font-weight="bold" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Id</text>
+<text x="1477" y="609" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">uuid</text>
+<text x="1477" y="619" fill="#d9a441" font-size="8.5" text-anchor="end" letter-spacing="0.6">PK</text>
+<text x="1143" y="630" fill="#8fb7d9" font-size="13.5" font-weight="bold" font-family="Liberation Mono, DejaVu Sans Mono, monospace">BookingId</text>
+<text x="1477" y="630" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">uuid</text>
+<text x="1477" y="640" fill="#8fb7d9" font-size="8.5" text-anchor="end" letter-spacing="0.6">FK</text>
+<text x="1143" y="651" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">OldStatus</text>
+<text x="1477" y="651" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">int</text>
+<text x="1143" y="672" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">NewStatus</text>
+<text x="1477" y="672" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">int</text>
+<text x="1143" y="693" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">ChangedAt</text>
+<text x="1477" y="693" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">timestamptz</text>
+<text x="1143" y="714" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">ChangedByUserId</text>
+<text x="1477" y="714" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">text</text>
+<text x="1143" y="735" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Reason</text>
+<text x="1477" y="735" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">text</text>
+<rect x="1130" y="770" width="360" height="251" rx="9" fill="#24090f" stroke="#6b1522"/>
+<path d="M1130 780 a9 9 0 0 1 9 -9 h342 a9 9 0 0 1 9 9 v24 h-360 z" fill="#5a0f1b"/>
+<text x="1143" y="793" fill="#f3e7e2" font-size="15.5" font-weight="bold">OutgoingMessages</text>
+<text x="1143" y="819" fill="#d9a441" font-size="13.5" font-weight="bold" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Id</text>
+<text x="1477" y="819" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">uuid</text>
+<text x="1477" y="829" fill="#d9a441" font-size="8.5" text-anchor="end" letter-spacing="0.6">PK</text>
+<text x="1143" y="840" fill="#8fb7d9" font-size="13.5" font-weight="bold" font-family="Liberation Mono, DejaVu Sans Mono, monospace">BookingId</text>
+<text x="1477" y="840" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">uuid</text>
+<text x="1477" y="850" fill="#8fb7d9" font-size="8.5" text-anchor="end" letter-spacing="0.6">FK</text>
+<text x="1143" y="861" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Channel</text>
+<text x="1477" y="861" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">int</text>
+<text x="1143" y="882" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Kind</text>
+<text x="1477" y="882" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">int</text>
+<text x="1143" y="903" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Status</text>
+<text x="1477" y="903" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">int</text>
+<text x="1143" y="924" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Text</text>
+<text x="1477" y="924" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">varchar</text>
+<text x="1143" y="945" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">ContentUri</text>
+<text x="1477" y="945" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">varchar</text>
+<text x="1143" y="966" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Attempts / NextAttemptAt</text>
+<text x="1477" y="966" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">int / tstz</text>
+<text x="1143" y="987" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">SentAt / LastError</text>
+<text x="1477" y="987" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">tstz / text</text>
+<text x="1143" y="1011" fill="#d9a441" font-size="11.5">outbox: пишется в одной транзакции с бронью</text>
+<rect x="1540" y="96" width="320" height="170" rx="9" fill="#24090f" stroke="#6b1522"/>
+<path d="M1540 106 a9 9 0 0 1 9 -9 h302 a9 9 0 0 1 9 9 v24 h-320 z" fill="#5a0f1b"/>
+<text x="1553" y="119" fill="#f3e7e2" font-size="15.5" font-weight="bold">Payments</text>
+<text x="1553" y="145" fill="#d9a441" font-size="13.5" font-weight="bold" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Id</text>
+<text x="1847" y="145" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">uuid</text>
+<text x="1847" y="155" fill="#d9a441" font-size="8.5" text-anchor="end" letter-spacing="0.6">PK</text>
+<text x="1553" y="166" fill="#8fb7d9" font-size="13.5" font-weight="bold" font-family="Liberation Mono, DejaVu Sans Mono, monospace">BookingId</text>
+<text x="1847" y="166" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">uuid</text>
+<text x="1847" y="176" fill="#8fb7d9" font-size="8.5" text-anchor="end" letter-spacing="0.6">FK</text>
+<text x="1553" y="187" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Amount</text>
+<text x="1847" y="187" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">numeric</text>
+<text x="1553" y="208" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Status</text>
+<text x="1847" y="208" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">int</text>
+<text x="1553" y="229" fill="#8fb7d9" font-size="13.5" font-weight="bold" font-family="Liberation Mono, DejaVu Sans Mono, monospace">ConfirmedByUserId</text>
+<text x="1847" y="229" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">text</text>
+<text x="1847" y="239" fill="#8fb7d9" font-size="8.5" text-anchor="end" letter-spacing="0.6">FK</text>
+<text x="1553" y="250" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">ConfirmedAt</text>
+<text x="1847" y="250" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">timestamptz</text>
+<rect x="1540" y="320" width="320" height="233" rx="9" fill="#24090f" stroke="#6b1522"/>
+<path d="M1540 330 a9 9 0 0 1 9 -9 h302 a9 9 0 0 1 9 9 v24 h-320 z" fill="#5a0f1b"/>
+<text x="1553" y="343" fill="#f3e7e2" font-size="15.5" font-weight="bold">Refunds</text>
+<text x="1553" y="369" fill="#d9a441" font-size="13.5" font-weight="bold" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Id</text>
+<text x="1847" y="369" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">uuid</text>
+<text x="1847" y="379" fill="#d9a441" font-size="8.5" text-anchor="end" letter-spacing="0.6">PK</text>
+<text x="1553" y="390" fill="#8fb7d9" font-size="13.5" font-weight="bold" font-family="Liberation Mono, DejaVu Sans Mono, monospace">PaymentId</text>
+<text x="1847" y="390" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">uuid</text>
+<text x="1847" y="400" fill="#8fb7d9" font-size="8.5" text-anchor="end" letter-spacing="0.6">FK</text>
+<text x="1553" y="411" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Amount</text>
+<text x="1847" y="411" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">numeric</text>
+<text x="1553" y="432" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Status</text>
+<text x="1847" y="432" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">int</text>
+<text x="1553" y="453" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Kind</text>
+<text x="1847" y="453" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">int</text>
+<text x="1553" y="474" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">RequestedAt</text>
+<text x="1847" y="474" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">timestamptz</text>
+<text x="1553" y="495" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">CompletedAt</text>
+<text x="1847" y="495" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">timestamptz</text>
+<text x="1553" y="516" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">CancelledAt</text>
+<text x="1847" y="516" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">timestamptz</text>
+<text x="1553" y="537" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">TransferReference</text>
+<text x="1847" y="537" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">varchar</text>
+<rect x="1540" y="610" width="320" height="167" rx="9" fill="#24090f" stroke="#6b1522"/>
+<path d="M1540 620 a9 9 0 0 1 9 -9 h302 a9 9 0 0 1 9 9 v24 h-320 z" fill="#5a0f1b"/>
+<text x="1553" y="633" fill="#f3e7e2" font-size="15.5" font-weight="bold">ExternalSubmissions</text>
+<text x="1553" y="659" fill="#d9a441" font-size="13.5" font-weight="bold" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Id</text>
+<text x="1847" y="659" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">uuid</text>
+<text x="1847" y="669" fill="#d9a441" font-size="8.5" text-anchor="end" letter-spacing="0.6">PK</text>
+<text x="1553" y="680" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">Provider</text>
+<text x="1847" y="680" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">varchar</text>
+<text x="1553" y="701" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">ExternalSubmissionId</text>
+<text x="1847" y="701" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">varchar</text>
+<text x="1553" y="722" fill="#8fb7d9" font-size="13.5" font-weight="bold" font-family="Liberation Mono, DejaVu Sans Mono, monospace">BookingId</text>
+<text x="1847" y="722" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">uuid</text>
+<text x="1847" y="732" fill="#8fb7d9" font-size="8.5" text-anchor="end" letter-spacing="0.6">FK</text>
+<text x="1553" y="743" fill="#f3e7e2" font-size="13.5" font-weight="normal" font-family="Liberation Mono, DejaVu Sans Mono, monospace">ReceivedAt</text>
+<text x="1847" y="743" fill="#9c7a74" font-size="11.5" text-anchor="end" font-family="Liberation Mono, DejaVu Sans Mono, monospace">timestamptz</text>
+<text x="1553" y="767" fill="#d9a441" font-size="11.5">старые ссылки FormDesigner</text>
+<polyline points="690,128 740,128" fill="none" stroke="#c07a86" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="696" y="76" width="50.400000000000006" height="17" rx="3" fill="#150609" fill-opacity="0.92"/>
+<text x="702" y="88" fill="#d9a441" font-size="11.5" font-family="Liberation Mono, DejaVu Sans Mono, monospace">GameId</text>
+<polyline points="1080,150 1130,150" fill="none" stroke="#c07a86" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1082" y="76" width="95.2" height="17" rx="3" fill="#150609" fill-opacity="0.92"/>
+<text x="1088" y="88" fill="#d9a441" font-size="11.5" font-family="Liberation Mono, DejaVu Sans Mono, monospace">GameSessionId</text>
+<polyline points="1490,130 1540,130" fill="none" stroke="#c07a86" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1490" y="76" width="69.6" height="17" rx="3" fill="#150609" fill-opacity="0.92"/>
+<text x="1496" y="88" fill="#d9a441" font-size="11.5" font-family="Liberation Mono, DejaVu Sans Mono, monospace">BookingId</text>
+<polyline points="1700,266 1700,320" fill="none" stroke="#c07a86" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1702" y="290" width="69.6" height="17" rx="3" fill="#150609" fill-opacity="0.92"/>
+<text x="1708" y="302" fill="#d9a441" font-size="11.5" font-family="Liberation Mono, DejaVu Sans Mono, monospace">PaymentId</text>
+<polyline points="1200,497 1200,560" fill="none" stroke="#c07a86" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1202" y="523" width="69.6" height="17" rx="3" fill="#150609" fill-opacity="0.92"/>
+<text x="1208" y="535" fill="#d9a441" font-size="11.5" font-family="Liberation Mono, DejaVu Sans Mono, monospace">BookingId</text>
+<polyline points="1490,452 1512,452 1512,940 1490,940" fill="none" stroke="#c07a86" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1512" y="858" width="69.6" height="17" rx="3" fill="#150609" fill-opacity="0.92"/>
+<text x="1518" y="870" fill="#d9a441" font-size="11.5" font-family="Liberation Mono, DejaVu Sans Mono, monospace">BookingId</text>
+<polyline points="1490,486 1500,486 1500,700 1540,700" fill="none" stroke="#c07a86" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1498" y="794" width="69.6" height="17" rx="3" fill="#150609" fill-opacity="0.92"/>
+<text x="1504" y="806" fill="#d9a441" font-size="11.5" font-family="Liberation Mono, DejaVu Sans Mono, monospace">BookingId</text>
+<polyline points="1130,450 1105,450 1105,520 1080,520" fill="none" stroke="#c07a86" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="1080,390 1095,390 1095,830 1080,830" fill="none" stroke="#c07a86" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="330,150 362,150 362,430 1130,430" fill="none" stroke="#c07a86" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="636" y="436" width="82.4" height="17" rx="3" fill="#150609" fill-opacity="0.92"/>
+<text x="642" y="448" fill="#d9a441" font-size="11.5" font-family="Liberation Mono, DejaVu Sans Mono, monospace">OwnerUserId</text>
+<polyline points="330,200 346,200 346,300 390,300" fill="none" stroke="#c07a86" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="346" y="224" width="50.400000000000006" height="17" rx="3" fill="#150609" fill-opacity="0.92"/>
+<text x="352" y="236" fill="#d9a441" font-size="11.5" font-family="Liberation Mono, DejaVu Sans Mono, monospace">UserId</text>
+<rect x="40" y="560" width="320" height="137" rx="10" fill="#2b0b13" stroke="#6b1522"/>
+<text x="54" y="582" fill="#f3e7e2" font-size="14.5" font-weight="bold">Статусы (enum → int)</text>
+<text x="54" y="604" fill="#b9908a" font-size="13.5" font-weight="normal">Booking: Pending · Confirmed · Cancelled</text>
+<text x="54" y="623" fill="#b9908a" font-size="13.5" font-weight="normal">Payment: Pending · Confirmed · Cancelled</text>
+<text x="54" y="642" fill="#b9908a" font-size="13.5" font-weight="normal">Refund: Requested · Completed · Cancelled</text>
+<text x="54" y="661" fill="#b9908a" font-size="13.5" font-weight="normal">OutgoingMessage: Pending · Sent · Failed</text>
+<text x="54" y="680" fill="#b9908a" font-size="13.5" font-weight="normal">BookingStatusHistory — каждое изменение</text>
+<text x="40" y="1044" fill="#d9a441" font-size="13" font-weight="bold" text-anchor="start">PK — первичный ключ</text>
+<text x="220" y="1044" fill="#8fb7d9" font-size="13" font-weight="bold" text-anchor="start">FK — внешний ключ</text>
+<text x="420" y="1044" fill="#b9908a" font-size="13" font-weight="normal" text-anchor="start">numeric — деньги в decimal(10,2), timestamptz — UTC; статусы — enum (int)</text>
+<text x="40" y="1068" fill="#b9908a" font-size="12.5" font-weight="normal" text-anchor="start">Миграции: src/MuzLoto.Web/Data/Migrations · схема снята с работающего экземпляра (docker exec muzloto-demo-pg psql -c "\d+") · 1 000+ строк демо-данных</text>
+</svg>

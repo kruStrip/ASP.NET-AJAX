@@ -1,0 +1,25 @@
+{
+  "base": "http://localhost:5080",
+  "at": "2026-12-01T13:39:44.970Z",
+  "title": "Проверка формы (демо)",
+  "afterCreate": {
+    "url": "/events/55aab1a9-05f8-4394-ac7a-deb8cc7d22ec",
+    "titleOnPage": true
+  },
+  "createdId": "55aab1a9-05f8-4394-ac7a-deb8cc7d22ec",
+  "inList": true,
+  "listHref": "/events/55aab1a9-05f8-4394-ac7a-deb8cc7d22ec",
+  "editFormPrefilled": {
+    "title": "Проверка формы (демо)",
+    "capacity": "12",
+    "venue": "Демо-зал «Форма»"
+  },
+  "afterEdit": {
+    "url": "/events/55aab1a9-05f8-4394-ac7a-deb8cc7d22ec",
+    "capacityOnPage": true
+  },
+  "detailsAfterEdit": {
+    "hasTitle": true,
+    "hasVenue": true
+  }
+}

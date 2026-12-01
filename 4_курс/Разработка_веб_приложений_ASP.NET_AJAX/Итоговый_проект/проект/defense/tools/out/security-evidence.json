@@ -1,0 +1,165 @@
+{
+  "base": "http://localhost:5080",
+  "at": "2026-12-01T13:35:07.649Z",
+  "headers": {
+    "contentSecurityPolicy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' ws: wss:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+    "xContentTypeOptions": "nosniff",
+    "xFrameOptions": "DENY",
+    "referrerPolicy": "strict-origin-when-cross-origin",
+    "homeCacheControl": "no-cache, no-store",
+    "staffCacheControl": "no-cache,no-store"
+  },
+  "cookies": [
+    {
+      "name": ".AspNetCore.Antiforgery.LWtsgp-c6fo",
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Strict",
+      "path": "/",
+      "sessionCookie": true
+    },
+    {
+      "name": ".AspNetCore.Identity.Application",
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax",
+      "path": "/",
+      "sessionCookie": true
+    }
+  ],
+  "authCookie": {
+    "name": ".AspNetCore.Identity.Application",
+    "httpOnly": true,
+    "sameSite": "Lax",
+    "secureOnHttp": false
+  },
+  "adminStaff": {
+    "status": 200,
+    "hasEmployeesTable": true,
+    "hasResetPassword": true
+  },
+  "userDenied": [
+    {
+      "path": "/staff",
+      "firstStatus": 302,
+      "firstLocation": "/account/denied?ReturnUrl=%2Fstaff",
+      "finalStatus": 403,
+      "deniedPage": true
+    },
+    {
+      "path": "/bookings/pending",
+      "firstStatus": 302,
+      "firstLocation": "/account/denied?ReturnUrl=%2Fbookings%2Fpending",
+      "finalStatus": 403,
+      "deniedPage": true
+    },
+    {
+      "path": "/account/change-password",
+      "firstStatus": 302,
+      "firstLocation": "/account/denied?ReturnUrl=%2Faccount%2Fchange-password",
+      "finalStatus": 403,
+      "deniedPage": true
+    }
+  ],
+  "userDeniedUrl": "/account/denied?ReturnUrl=%2Fstaff",
+  "manager1": {
+    "pendingCards": 4,
+    "seesForeignBooking": false,
+    "searchForeignGame": {
+      "query": "Тихий час",
+      "cards": 0,
+      "containsForeignBooking": false,
+      "emptyMessage": true
+    },
+    "foreignPost": {
+      "status": 403,
+      "body": "",
+      "statusBefore": "0",
+      "statusAfter": "0"
+    },
+    "postWithoutToken": {
+      "status": 400,
+      "bodyLength": 0,
+      "statusAfter": "0"
+    }
+  },
+  "reflectedXss": {
+    "payload": "<script>alert(1)</script>",
+    "dialogFired": false,
+    "rawTagInHtml": false,
+    "escapedInHtml": true
+  },
+  "storedXss": {
+    "field": "Bookings.TeamName",
+    "value": "<img src=x onerror=alert(1)>XSS-тест",
+    "cards": 1,
+    "rawTagInHtml": false,
+    "escapedInHtml": true,
+    "renderedText": "Хиты 2000-х — 04.12.2026 19:00 <img src=x onerror=alert(1)>XSS-тест Мария Соколова · 4 бил. · 2 800,00 ₽ +79003334455 Ск",
+    "dialogFired": false,
+    "restoredTo": "Танцпол"
+  },
+  "logout": {
+    "get": {
+      "status": 302,
+      "location": "/",
+      "sessionKept": true
+    },
+    "post": {
+      "status": 302,
+      "location": "/",
+      "nextVisitRedirectsToLogin": true
+    }
+  },
+  "manager2": {
+    "query": "Тихий час",
+    "cards": 1,
+    "containsForeignBooking": true,
+    "canConfirm": true
+  },
+  "lockout": {
+    "policy": {
+      "maxFailedAttempts": 5,
+      "minutes": 15
+    },
+    "wrongAttempts": [
+      {
+        "locked": false,
+        "wrongPassword": true,
+        "url": "/account/login"
+      },
+      {
+        "locked": false,
+        "wrongPassword": true,
+        "url": "/account/login"
+      },
+      {
+        "locked": false,
+        "wrongPassword": true,
+        "url": "/account/login"
+      },
+      {
+        "locked": false,
+        "wrongPassword": true,
+        "url": "/account/login"
+      },
+      {
+        "locked": true,
+        "wrongPassword": false,
+        "url": "/account/login"
+      }
+    ],
+    "correctPasswordWhileLocked": {
+      "locked": true,
+      "wrongPassword": false,
+      "url": "/account/login"
+    },
+    "dbAfterLockout": "0|2026-12-01 13:50:14.01829+00",
+    "afterReset": {
+      "locked": false,
+      "wrongPassword": false,
+      "url": "/bookings/mine",
+      "db": "0|"
+    }
+  }
+}

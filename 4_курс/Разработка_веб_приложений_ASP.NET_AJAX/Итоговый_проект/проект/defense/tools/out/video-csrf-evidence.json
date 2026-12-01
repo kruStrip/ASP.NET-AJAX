@@ -1,0 +1,25 @@
+{
+  "base": "http://localhost:5080",
+  "at": "2026-12-01T13:10:46.183Z",
+  "exchanges": [
+    {
+      "step": "POST без X-CSRF-TOKEN",
+      "status": 400,
+      "contentType": "",
+      "bodyLength": 0,
+      "quantityBefore": 7,
+      "quantityAfter": 7,
+      "unchanged": true
+    },
+    {
+      "step": "POST с X-CSRF-TOKEN",
+      "status": 200,
+      "tokenLength": 198,
+      "tokenMasked": "CfDJ8E… (198 симв.)",
+      "quantityBefore": 7,
+      "quantityAfter": 8,
+      "cardLine": "Демо-клиент 2 · 8 бил. · 5 600,00 ₽",
+      "body": "{\"ok\":true,\"message\":\"\\u041A\\u043E\\u043B\\u0438\\u0447\\u0435\\u0441\\u0442\\u0432\\u043E \\u0438\\u0437\\u043C\\u0435\\u043D\\u0435\\u043D\\u043E: 8 \\u0431\\u0438\\u043B., \\u043A \\u043E\\u043F\\u043B\\u0430\\u0442\\u0435 "
+    }
+  ]
+}

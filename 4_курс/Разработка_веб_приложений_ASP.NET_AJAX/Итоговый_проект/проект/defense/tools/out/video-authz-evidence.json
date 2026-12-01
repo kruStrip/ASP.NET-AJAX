@@ -1,0 +1,17 @@
+{
+  "base": "http://localhost:5080",
+  "at": "2026-12-01T13:23:32.943Z",
+  "user": {
+    "url": "/account/denied?ReturnUrl=%2Fstaff",
+    "deniedText": true
+  },
+  "manager1": {
+    "cards": 0,
+    "emptyMessage": true
+  },
+  "manager2": {
+    "cards": 1,
+    "teamName": "Тихий час",
+    "canConfirm": true
+  }
+}

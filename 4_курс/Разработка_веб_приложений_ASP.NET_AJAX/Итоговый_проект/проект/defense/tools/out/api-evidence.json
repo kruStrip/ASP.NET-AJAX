@@ -1,0 +1,259 @@
+{
+  "base": "http://localhost:5080",
+  "at": "2026-12-01T13:33:00.336Z",
+  "noToken": {
+    "request": "GET /api/v1/events",
+    "status": 401,
+    "wwwAuthenticate": "Bearer",
+    "body": ""
+  },
+  "badLogin": {
+    "status": 401,
+    "contentType": "application/problem+json; charset=utf-8",
+    "body": {
+      "title": "Неверные учётные данные или вход заблокирован",
+      "status": 401
+    }
+  },
+  "jwt": {
+    "tokenType": "Bearer",
+    "expiresAt": "2026-12-01T14:03:00.5412776+00:00",
+    "claimKeys": [
+      "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+      "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+      "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+      "jti",
+      "muzloto_security_stamp",
+      "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+      "nbf",
+      "exp",
+      "iss",
+      "aud"
+    ],
+    "nameIdentifier": "4df58ca5-5a3c-43b8-9adf-4586fe1ab76e",
+    "email": "admin@muzloto.local",
+    "roles": "Admin",
+    "iat": null,
+    "nbf": 1796131980,
+    "exp": 1796133780,
+    "lifetimeSeconds": 1800,
+    "underOneHour": true,
+    "issuer": "MuzLoto.Demo",
+    "audience": "MuzLoto.Demo.Clients"
+  },
+  "v1List": {
+    "status": 200,
+    "count": 5,
+    "itemKeys": [
+      "id",
+      "gameId",
+      "gameTitle",
+      "startsAt",
+      "venue",
+      "timeZoneId",
+      "capacity",
+      "reserved",
+      "ticketPrice",
+      "salesOpen",
+      "completed"
+    ],
+    "first": {
+      "id": "35dc0833-ac6e-4ccb-9e4d-db992a9bb2b8",
+      "gameId": "9624b341-9bc9-4234-9d70-daaa35b395a3",
+      "gameTitle": "Хиты 2000-х",
+      "startsAt": "2026-12-04T09:00:00+00:00",
+      "venue": "Демо-бар «Пластинка», ул. Примерная, 1",
+      "timeZoneId": "Asia/Vladivostok",
+      "capacity": 40,
+      "reserved": 8,
+      "ticketPrice": 700,
+      "salesOpen": true,
+      "completed": false
+    }
+  },
+  "managerScope": {
+    "status": 200,
+    "adminCount": 5,
+    "managerCount": 4,
+    "managerIds": [
+      "35dc0833-ac6e-4ccb-9e4d-db992a9bb2b8",
+      "2f066819-eedc-4587-b3fe-3c8d95da743f",
+      "2dcd068d-c141-4710-944c-7db29a8fea4a",
+      "8a9ec7ce-30dc-4524-9738-37a98c7e1a28"
+    ],
+    "managerGames": [
+      "Хиты 2000-х 2026-12-04",
+      "Русский рок 2026-12-08",
+      "Хиты 2000-х 2026-12-15",
+      "Русский рок 2026-12-22"
+    ]
+  },
+  "managerCreate": {
+    "status": 403,
+    "body": ""
+  },
+  "userList": {
+    "status": 403,
+    "body": ""
+  },
+  "garbageToken": {
+    "status": 401
+  },
+  "validation": {
+    "status": 400,
+    "contentType": "application/problem+json; charset=utf-8",
+    "title": "One or more validation errors occurred.",
+    "errors": {
+      "Venue": [
+        "The Venue field is required."
+      ],
+      "AgeLimit": [
+        "The field AgeLimit must be between 0 and 21."
+      ],
+      "Capacity": [
+        "The field Capacity must be between 1 and 100000."
+      ],
+      "DurationMinutes": [
+        "The field DurationMinutes must be between 1 and 1440."
+      ]
+    },
+    "hasType": true
+  },
+  "crud": {
+    "create": {
+      "status": 201,
+      "location": "/api/v1/events/3181f3d8-7965-4019-881d-8fe08d5c079b",
+      "id": "3181f3d8-7965-4019-881d-8fe08d5c079b",
+      "venue": "Демо-бар «Пластинка», ул. Примерная, 1",
+      "capacity": 30
+    },
+    "read": {
+      "status": 200,
+      "id": "3181f3d8-7965-4019-881d-8fe08d5c079b"
+    },
+    "update": {
+      "status": 200,
+      "capacity": 25,
+      "venue": "Демо-бар «Пластинка», зал 2"
+    },
+    "delete": {
+      "status": 204,
+      "body": ""
+    },
+    "readAfterDelete": {
+      "status": 404
+    },
+    "deleteMissing": {
+      "status": 404,
+      "body": "{\"type\":\"https://tools.ietf.org/html/rfc9110#section-15.5.5\",\"title\":\"Операция отклонена\",\"status\":404,\"detail\":\"Сеанс не найден.\",\"traceId\":\"00-891a82aede69c8a6e3f025f2f9373bb7-c464be3f26cba90a-00\"}"
+    }
+  },
+  "capacityGuard": {
+    "session": "Русский рок 2026-12-08",
+    "soldSeats": 12,
+    "requestedCapacity": 1,
+    "status": 409,
+    "body": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+      "title": "Операция отклонена",
+      "status": 409,
+      "detail": "Вместимость меньше оплаченного количества мест.",
+      "traceId": "00-4fd080eaf03476422647cadd10a142b4-d9b44a67b9b5e2d4-00"
+    }
+  },
+  "contracts": {
+    "session": "Хиты 2000-х 2026-12-04",
+    "v1": {
+      "status": 200,
+      "keys": [
+        "id",
+        "gameId",
+        "gameTitle",
+        "startsAt",
+        "venue",
+        "timeZoneId",
+        "capacity",
+        "reserved",
+        "ticketPrice",
+        "salesOpen",
+        "completed"
+      ],
+      "body": {
+        "id": "35dc0833-ac6e-4ccb-9e4d-db992a9bb2b8",
+        "gameId": "9624b341-9bc9-4234-9d70-daaa35b395a3",
+        "gameTitle": "Хиты 2000-х",
+        "startsAt": "2026-12-04T09:00:00+00:00",
+        "venue": "Демо-бар «Пластинка», ул. Примерная, 1",
+        "timeZoneId": "Asia/Vladivostok",
+        "capacity": 40,
+        "reserved": 8,
+        "ticketPrice": 700,
+        "salesOpen": true,
+        "completed": false
+      }
+    },
+    "v2": {
+      "status": 200,
+      "keys": [
+        "id",
+        "gameId",
+        "gameTitle",
+        "startsAt",
+        "location",
+        "availability",
+        "remainingTickets",
+        "mapUrl",
+        "ticketPrice",
+        "status",
+        "durationMinutes",
+        "ageLimit"
+      ],
+      "body": {
+        "id": "35dc0833-ac6e-4ccb-9e4d-db992a9bb2b8",
+        "gameId": "9624b341-9bc9-4234-9d70-daaa35b395a3",
+        "gameTitle": "Хиты 2000-х",
+        "startsAt": "2026-12-04T09:00:00+00:00",
+        "location": {
+          "name": "Демо-бар «Пластинка», ул. Примерная, 1",
+          "timeZone": "Asia/Vladivostok"
+        },
+        "availability": {
+          "total": 40,
+          "sold": 8,
+          "remaining": 32
+        },
+        "remainingTickets": 32,
+        "mapUrl": "https://2gis.ru/vladivostok",
+        "ticketPrice": 700,
+        "status": "open",
+        "durationMinutes": 150,
+        "ageLimit": 18
+      }
+    },
+    "v2ListShape": {
+      "status": 200,
+      "keys": [
+        "page",
+        "pageSize",
+        "items"
+      ]
+    }
+  },
+  "v2RejectsV1Body": {
+    "status": 400,
+    "errors": {
+      "Seats.Total": [
+        "The field Total must be between 1 and 100000."
+      ],
+      "Location.Name": [
+        "The Name field is required."
+      ]
+    }
+  },
+  "swagger401": {
+    "statusShown": "Code"
+  },
+  "swagger200": {
+    "statusShown": "Code"
+  }
+}
